@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarVan - Contact / Buy a Car</title>
+  <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+  <!-- fontawesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { background-color: #f8f9fa; }
+.contact-header {
+  background: url('https://via.placeholder.com/1920x400?text=Find+Your+Dream+Car+with+CarVan') center/cover no-repeat;
+  color:black ;
+  text-align: center;
+  margin-top: 2%;
+}
+    .contact-header h1 { font-size: 3rem; font-weight: bold; }
+    .contact-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      padding: 30px;
+      margin-bottom: 30px;
+      border: 2px solid black;
+    }
+    .dd{
+border: 1px solid black;
+
+    }
+    .contact-card i{
+      color:  #0d6dfdd7;
+    }
+    .logo-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #f0f0f0 !important;
+  transition: all 1s linear;
+}
+
+.logo-text span {
+  color: #198754;
+}
+
+.logo-text:hover {
+  color: #0d6efd !important;
+}
+
+.dropdown-menu .dropdown-item {
+  color: white;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: #343a40; 
+  color: #f8f9fa; 
+}
+    </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+      <div class="container-fluid">
+        <a class="navbar-brand fw-bold text-uppercase mx-5 logo-text" data-aos="fade-right" data-aos-duration="1800"
+          href="/index.html">
+          <p>Car<span>Van</span></p>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" data-aos="fade-right" data-aos-duration="1700"
+                href="/index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" data-aos="fade-right" data-aos-duration="1600"
+                href="/pages/about.html">About Us</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" data-aos="fade-right" data-aos-duration="1600" href="#" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                Browse
+              </a>
+              <ul class="dropdown-menu bg-dark">
+                <li class="nav-link"><a class="dropdown-item" href="/pages/brands .html">Brands</a></li>
+                <li class="nav-link"><a class="dropdown-item" href="/pages/models.html">Models</a></li>
+                <li class="nav-link"><a class="dropdown-item" href="/pages/ranges.html">Range</a></li>
+                <li class="nav-link"><a class="dropdown-item" href="/pages/preowned car.html">PreOwned Car</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" data-aos="fade-right" data-aos-duration="1100"
+                href="/pages/gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link active me-5" data-aos="fade-right" data-aos-duration="1000" href="/pages/contact Us.html">Contact
+                  Us</a></li>
+          
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+<!-- HEADER -->
+<section class="contact-header">
+  <h1>Book Your Car Today</h1>
+  <p>Fill out the form and our team will get back with the best deals.</p>
+</section>
+
+<!-- CONTACT FORM + INFO -->
+<div class="container py-5">
+  <div class="row g-4">
+    <!-- Contact Form -->
+    <div class="col-lg-7">
+      <div class="contact-card">
+        <h4 class="mb-4">Car Inquiry Form</h4>
+        <form class="needs-validation" novalidate>
+          <div class="row g-3">
+            <!-- Name -->
+            <div class="col-md-6">
+              <label class="form-label ">Full Name</label>
+              <input type="text" class="form-control dd" placeholder="Your Name" required pattern="^[A-Za-z\s]{3,}$">
+              <div class="invalid-feedback">Please enter a valid name (min 3 letters).</div>
+            </div>
+
+            <!-- Phone -->
+            <div class="col-md-6">
+              <label class="form-label">Phone</label>
+              <input type="tel" class="form-control dd" placeholder="+92 300 1234567" required pattern="^\+?\d{10,15}$">
+              <div class="invalid-feedback">Enter a valid phone number (1015 digits).</div>
+            </div>
+
+            <!-- Email -->
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control dd" placeholder="your@email.com" required>
+              <div class="invalid-feedback">Enter a valid email address.</div>
+            </div>
+
+            <!-- Car Brand -->
+            <div class="col-md-6">
+              <label class="form-label">Car Brand</label>
+              <select class="form-select" required>
+                <option selected disabled value="">Select Brand</option>
+                <option>Toyota</option>
+                <option>Honda</option>
+                <option>Hyundai</option>
+                <option>Toyota Corolla</option>
+                <option>Mercedes</option>
+                <option>BMW</option>
+              </select>
+              <div class="invalid-feedback">Please select a brand.</div>
+            </div>
+
+            <!-- Car Model -->
+            <div class="col-md-6">
+              <label class="form-label">Car Model</label>
+              <input type="text" class="form-control dd" placeholder="e.g. Civic, Corolla" required pattern="^[A-Za-z0-9\s\-]{2,}$">
+              <div class="invalid-feedback">Enter a valid model (at least 2 characters).</div>
+            </div>
+
+            <!-- Budget -->
+            <div class="col-md-6">
+              <label class="form-label">Budget</label>
+              <select class="form-select" required>
+                <option selected disabled value="">Select Range</option>
+                <option>Below PKR 20 Lac</option>
+                <option>PKR 20  40 Lac</option>
+                <option>PKR 40  80 Lac</option>
+                <option>Above PKR 80 Lac</option>
+              </select>
+              <div class="invalid-feedback">Please select your budget range.</div>
+            </div>
+
+            <!-- Condition -->
+            <div class="col-md-12">
+              <label class="form-label">Condition</label>
+              <select class="form-select" required>
+                <option value="">Select Condition</option>
+                <option value="New">New</option>
+                <option value="Pre-Owned">Pre-Owned</option>
+              </select>
+              <div class="invalid-feedback">Please choose condition.</div>
+            </div>
+
+            <!-- Message -->
+            <div class="col-12">
+              <label class="form-label">Message / Special Request</label>
+              <textarea class="form-control dd" rows="4" placeholder="Any specific requirements..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-dark w-100 mt-4">Submit Request</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="col-lg-5">
+      <div class="contact-card">
+        <h4 class="mb-4">Get in Touch</h4>
+        <p><i class="fas fa-map-marker-alt me-2 text-primary"></i> 123 Main Street, Lahore, Pakistan</p>
+        <p><i class="fas fa-phone me-2 text-primary"></i> +92 300 1234567</p>
+        <p><i class="fas fa-envelope me-2 text-primary"></i> info@carvan.com</p>
+        <div class="mt-3">
+          <a href="https://www.facebook.com/" class="text-light me-3"><i class="fab fa-facebook fa-lg"></i></a>
+            <a href="https://x.com/i/flow/login" class="text-light me-3"><i class="fab fa-twitter fa-lg"></i></a>
+            <a href="https://www.instagram.com/" class="text-light me-3"><i class="fab fa-instagram fa-lg"></i></a>
+            <a href="https://pk.linkedin.com/" class="text-light"><i class="fab fa-linkedin fa-lg"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+  <footer class="bg-dark text-light mt-auto pt-5 pb-4">
+    <div class="container">
+      <div class="row text-center text-md-start">
+
+        <!-- About -->
+        <div class="col-md-4 mb-3">
+          <h5 class="fw-bold">CarVan</h5>
+          <p>Your trusted partner for buying and selling cars. Explore new models, pre-owned vehicles, and more.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-md-4 mb-3">
+          <h5 class="fw-bold">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="/index.html" class="text-decoration-none text-light">Home</a></li>
+            <li><a href="/pages/brands .html" class="text-decoration-none text-light">Brands</a></li>
+            <li><a href="/pages/models.html" class="text-decoration-none text-light">Models</a></li>
+            <li><a href="/pages/ranges.html" class="text-decoration-none text-light">Range</a></li>
+            <li><a href="/pages/preowned car.html" class="text-decoration-none text-light">PreOwned Cars</a></li>
+            <li><a href="/pages/gallery.html" class="text-decoration-none text-light">Gallery</a></li>
+            <li><a href="/pages/contact Us.html" class="text-decoration-none text-light">Contact Us</a></li>
+            
+          </ul>
+        </div>
+
+        <!-- Contact & Social -->
+        <div class="col-md-4 mb-3">
+          <h5 class="fw-bold">Contact</h5>
+          <p><i class="fas fa-map-marker-alt me-2"></i> 123 Main Street, City</p>
+          <p><i class="fas fa-phone me-2"></i> +92 300 1234567</p>
+          <p><i class="fas fa-envelope me-2"></i> info@carvan.com</p>
+          <div>
+            <a href="https://www.facebook.com/"  class="text-light me-3"><i class="fab fa-facebook fa-lg"></i></a>
+            <a href="https://x.com/i/flow/login" class="text-light me-3"><i class="fab fa-twitter fa-lg"></i></a>
+            <a href="https://www.instagram.com/" class="text-light me-3"><i class="fab fa-instagram fa-lg"></i></a>
+            <a href="https://pk.linkedin.com/" class="text-light"><i class="fab fa-linkedin fa-lg"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="border-light">
+      <div class="text-center">
+        <p class="mb-0">&copy; 2025 CarVan. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+<script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script>
+// Bootstrap validation
+(() => {
+  'use strict'
+  const forms = document.querySelectorAll('.needs-validation')
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault()
+        event.stopPropagation()
+      }
+      form.classList.add('was-validated')
+    }, false)
+  })
+})()
+</script>
+</body>
+</html>

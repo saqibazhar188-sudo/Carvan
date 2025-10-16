@@ -1,0 +1,163 @@
+* {
+  margin: 0%;
+  padding: 0%;
+  box-sizing: border-box;
+}
+
+ /* for location */
+.modal-logo {
+  max-width: 120px;
+  margin-bottom: 10px;
+}
+
+.my-body{
+  background-color: #25252552;
+}
+
+.location{
+  background-color: #6ec6e3;
+}
+
+ /* for Nav */
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #f0f0f0 !important;
+  transition: all 1s linear;
+}
+
+.logo-text span {
+  color: #198754;
+}
+
+.logo-text:hover {
+  color: #0d6efd !important;
+}
+
+.dropdown-menu .dropdown-item {
+  color: white;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: #343a40; 
+  color: #f8f9fa; 
+}
+
+
+.hero-section {
+  position: relative;
+}
+
+.hero-section::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+
+}
+
+.hero-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Custom Modal Theme */
+.custom-modal {
+  color: #333 !important;
+  border-radius: 12px !important;
+}
+
+/*Header of Modal */
+.custom-modal .modal-header {
+  background-color: #f06a58 !important;
+  color: white !important;
+  border-bottom: none !important;
+}
+
+/*Footer  of Modal*/
+.custom-modal .modal-footer {
+  background-color: #c56e6e !important;
+  border-top: none !important;
+}
+
+/* button */
+.custom-btn3 {
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  border-radius: 10px;
+}
+
+/* button  hover*/
+.custom-btn3:hover {
+  transform: scale(1.1);
+  background-color: #fa041c !important;
+}
+
+    .location-modal .modal-content {
+      border-radius: 15px;
+      text-align: center;
+      padding: 30px;
+    }
+    .location-modal img {
+      width: 100px;
+      margin-bottom: 15px;
+    }
+    .btn-delivery {
+      background: #004d40;
+      color: white;
+      border-radius: 25px;
+      padding: 8px 20px;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+    .btn-location {
+      background: #004d40;
+      color: white;
+      border-radius: 25px;
+      padding: 6px 15px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .btn-select {
+      background: #004d40;
+      color: white;
+      border-radius: 5px;
+      padding: 10px;
+      width: 100%;
+      font-weight: 600;
+    }
+
+.card {
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  background-color: bisque !important;
+}
+
+.card-img-top {
+  height: 350px;
+  object-fit: contain;
+  background-color: #f8f9fa;
+  padding: 5px;
+}
+
+.card:hover {
+  transform: scale(1.08) !important; 
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2) !important; 
+}
+.zoom-container {
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+   height: 200px;
+   border: 2px solid rgb(187, 54, 54);
+   border-radius: 10px;
+}
+
+.zoom-container img {
+  transition: transform 0.3s ease;
+  transform-origin: center center;
+}
+
+.my img{
+  height: auto;
+  width: 4000px;
+}

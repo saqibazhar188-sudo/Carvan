@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CarVan Brands</title>
+  <!-- bootstrap css link -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<style>
+/* Reset and Base Styles */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color:gainsboro;
+  color:#888;
+}
+
+/* Header */
+header {
+  background-color: #003366;
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+  text-underline-position: above;
+}
+
+.brands-section {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.brands-section h2 {
+  margin-bottom: 30px;
+  font-size: 2em;
+  color: #003366;
+}
+
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Brand Card */
+.brand-card {
+  background-color: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.brand-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.brand-card h3 {
+  margin-top: 10px;
+  color: #003366;
+}
+
+.brand-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Button */
+button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+button:hover { background-color: #0056b3; }
+
+/* Modal styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+.modal.active { display: flex; }
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.25);
+  text-align: center;
+  position:absolute;
+  text-decoration: black;
+}
+
+/* Carousel */
+.carousel {
+  position: relative;
+  overflow: hidden;
+  height: 200px;
+  margin-bottom: 20px;
+}
+.carousel-inner {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  height: 100%;
+}
+.carousel-item {
+  min-width: 100%;
+  height: 210px;
+  background-size:cover;
+  background-position:center;
+  border-radius: 2px;
+}
+
+/* Controls */
+.carousel-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.4);
+  border: none;
+  color: white;
+  font-size: 20px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 50%;
+  user-select: none;
+}
+.carousel-prev { left: 10px; }
+.carousel-next { right: 10px; }
+.carousel-button:hover { background: rgba(0,0,0,0.7); }
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color:black;
+}
+.close-btn:hover { color: #000; }
+
+
+/* for Nav */
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #f0f0f0 !important;
+  transition: all 1s linear;
+}
+
+.logo-text span {
+  color: #198754;
+}
+
+.logo-text:hover {
+  color: #0d6efd !important;
+}
+
+.dropdown-menu .dropdown-item {
+  color: white;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: #343a40; 
+  color: #f8f9fa; 
+}
+</style>
+</head>
+<body>
+  <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+      <div class="container-fluid">
+        <a class="navbar-brand fw-bold text-uppercase mx-5 logo-text" data-aos="fade-right" data-aos-duration="1800"
+          href="/index.html">
+          <p>Car<span>Van</span></p>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" data-aos="fade-right" data-aos-duration="1700"
+                href="/index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" data-aos="fade-right" data-aos-duration="1600"
+                href="/pages/about.html">About Us</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" data-aos="fade-right" data-aos-duration="1600" href="#" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                Browse
+              </a>
+              <ul class="dropdown-menu bg-dark">
+                <li class="nav-link active  "><a class="dropdown-item" href="/pages/brands .html">Brands</a></li>
+                <li class="nav-link"><a class="dropdown-item" href="/pages/models.html">Models</a></li>
+                <li class="nav-link"><a class="dropdown-item" href="/pages/ranges.html">Range</a></li>
+                <li class="nav-link"><a class="dropdown-item" href="/pages/preowned car.html">PreOwned Car</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" data-aos="fade-right" data-aos-duration="1100"
+                href="/pages/gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link me-5" data-aos="fade-right" data-aos-duration="1000" href="/pages/contact Us.html">Contact
+                  Us</a></li>
+          
+          </ul>
+        </div>
+      </div>
+    </nav>
+    
+<header>
+  <h1>CarVan - Top Caravan Brands</h1>
+</header>
+
+<section class="brands-section">
+  <h2>Explore Our Top Brands</h2>
+  <div class="brands-grid">
+
+    <div class="brand-card">
+      <img src="/images/logo10.png" alt="Brand One">
+      <h3>SUZUKI</h3>
+      <button class="open-modal" data-modal="modal1">Check Brands</button>
+    </div>
+
+    <div class="brand-card">
+      <img src="/images/logo2.png" alt="Brand Two">
+      <h3>BMW</h3>
+      <button class="open-modal" data-modal="modal2">Check Brands</button>
+    </div>
+
+    <div class="brand-card">
+      <img src="/images/logo9.png" alt="Brand Three">
+      <h3>MUSTANG</h3>
+      <button class="open-modal" data-modal="modal3">Check Brands</button>
+    </div>
+
+<div class="brand-card">
+      <img src="/images/logo3.png" alt="Brand Three">
+      <h3>FERRAIR</h3>
+      <button class="open-modal" data-modal="modal4">Check Brands</button>
+    </div>
+
+    <div class="brand-card">
+      <img src="/images/logo4.png" alt="Brand Three">
+      <h3>LEMBHOURGHNI</h3>
+      <button class="open-modal" data-modal="modal5">Check Brands</button>
+    </div>
+
+    <div class="brand-card">
+      <img src="/images/logo5.png" alt="Brand Three">
+      <h3>HONDA</h3>
+      <button class="open-modal" data-modal="modal6">Check Brands</button>
+    </div>
+
+    <div class="brand-card">
+      <img src="/images/logo6.png" alt="Brand Three">
+      <h3>MERCEDES</h3>
+      <button class="open-modal" data-modal="modal7">Check Brands</button>
+    </div>
+
+    <div class="brand-card">
+      <img src="/images/logo8.png" alt="Brand Three">
+      <h3>TOYOTA</h3>
+      <button class="open-modal" data-modal="modal8">Check Brands</button>
+    </div>
+
+    <div class="brand-card">
+      <img src="/images/logo11.png" alt="Brand Three">
+      <h3>JEEP</h3>
+      <button class="open-modal" data-modal="modal9">Check Brands</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Modal 1 -->
+<div id="modal1" class="modal">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <div class="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item" style="background-image:url(/images/suzuki1.png);"></div>
+        <div class="carousel-item" style="background-image:url(/images/suzuki2.png);"></div>
+        <div class="carousel-item" style="background-image:url(/images/suzuki3.png);"></div>
+      </div>
+      <button class="carousel-button carousel-prev">&#10094;</button>
+      <button class="carousel-button carousel-next">&#10095;</button>
+    </div>
+    <h2>SUZUKI BRANDS</h2>
+  </div>
+</div>
+
+<!-- Modal 2 -->
+<div id="modal2" class="modal">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <div class="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item" style="background-image:url(/images/BMW1.png);"></div>
+        <div class="carousel-item" style="background-image:url(/images/bmw2.png);"></div>
+        <div class="carousel-item" style="background-image:url(/images/BMW3.png);"></div>
+      </div>
+      <button class="carousel-button carousel-prev">&#10094;</button>
+      <button class="carousel-button carousel-next">&#10095;</button>
+    </div>
+    <h2>BMW</h2>
+  </div>
+</div>
+
+<!-- Modal 3 -->
+<div id="modal3" class="modal">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <div class="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item" style="background-image:url(/images/mustang2.png);"></div>
+        <div class="carousel-item" style="background-image:url(/images/mutang3.png);"></div>
+        <div class="carousel-item" style="background-image:url(/images/mustang1.png);"></div>
+      </div>
+      <button class="carousel-button carousel-prev">&#10094;</button>
+      <button class="carousel-button carousel-next">&#10095;</button>
+    </div>
+    <h2>MUSTANG</h2>
+  </div>
+</div>
+
+<!-- Modal 3 -->
+<div id="modal4" class="modal">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <div class="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item" style="background-image:url(/images/ferrrari1.png);"></div>
+        <div class="carousel-item" style="background-image:url(/images/ferrari3.png);"></div>
+        <div class="carousel-item" style="background-image:url(/images/ferrrari1.png);"></div>
+      </div>
+      <button class="carousel-button carousel-prev">&#10094;</button>
+      <button class="carousel-button carousel-next">&#10095;</button>
+    </div>
+    <h2>FERRARI</h2>
+  </div>
+</div>
+
+<!-- Modal 3 -->
+<div id="modal5" class="modal">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <div class="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item" style="background-image:url(/images/lambo1.png);"></div>
+        <div class="carousel-item" style="background-image:url(/images/lambo2\ \(2\).png);"></div>
+        <div class="carousel-item" style="background-image:url(/images/lambo3.png);"></div>
+      </div>
+      <button class="carousel-button carousel-prev">&#10094;</button>
+      <button class="carousel-button carousel-next">&#10095;</button>
+    </div>
+    <h2>LAMBHOURGHINI</h2>
+  </div>
+</div>
+
+<!-- Modal 3 -->
+<div id="modal6" class="modal">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <div class="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item" style="background-image:url(/images/honda.1\ \(1\).png);"></div>
+        <div class="carousel-item" style="background-image:url(/images/honda2.jpg);"></div>
+        <div class="carousel-item" style="background-image:url(/images/honda3.png);"></div>
+      </div>
+      <button class="carousel-button carousel-prev">&#10094;</button>
+      <button class="carousel-button carousel-next">&#10095;</button>
+    </div>
+    <h2>HONDA</h2>
+  </div>
+</div>
+
+<!-- Modal 3 -->
+<div id="modal7" class="modal">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <div class="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item" style="background-image:url(/images/mercedes1.png);"></div>
+        <div class="carousel-item" style="background-image:url(/images/mercedes2.png);"></div>
+        <div class="carousel-item" style="background-image:url(/images/mercedes3.png);"></div>
+      </div>
+      <button class="carousel-button carousel-prev">&#10094;</button>
+      <button class="carousel-button carousel-next">&#10095;</button>
+    </div>
+    <h2>MERCEDES</h2>
+  </div>
+</div>
+
+<!-- Modal 3 -->
+<div id="modal8" class="modal">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <div class="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item" style="background-image:url(/images/toyota.1\ \(1\).png);"></div>
+        <div class="carousel-item" style="background-image:url(/images/toyota.2.png);"></div>
+        <div class="carousel-item" style="background-image:url(/images/toyota.3\ \(1\).png);"></div>
+      </div>
+      <button class="carousel-button carousel-prev">&#10094;</button>
+      <button class="carousel-button carousel-next">&#10095;</button>
+    </div>
+    <h2>TOYOTA</h2>
+  </div>
+</div>
+
+<!-- Modal 3 -->
+<div id="modal9" class="modal">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <div class="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item" style="background-image:url(/images/jeep1.png);"></div>
+        <div class="carousel-item" style="background-image:url(/images/jeep2.png);"></div>
+        <div class="carousel-item" style="background-image:url(/images/jeep3.png);"></div>
+      </div>
+      <button class="carousel-button carousel-prev">&#10094;</button>
+      <button class="carousel-button carousel-next">&#10095;</button>
+    </div>
+    <h2>JEEP</h2>
+  </div>
+</div>
+
+<!-- FOOTER -->
+  <footer class="bg-dark text-light mt-auto pt-5 pb-4">
+    <div class="container">
+      <div class="row text-center text-md-start">
+
+        <!-- About -->
+        <div class="col-md-4 mb-3">
+          <h5 class="fw-bold">CarVan</h5>
+          <p>Your trusted partner for buying and selling cars. Explore new models, pre-owned vehicles, and more.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-md-4 mb-3">
+          <h5 class="fw-bold">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="/index.html" class="text-decoration-none text-light">Home</a></li>
+            <li><a href="/pages/brands .html" class="text-decoration-none text-light">Brands</a></li>
+            <li><a href="/pages/models.html" class="text-decoration-none text-light">Models</a></li>
+            <li><a href="#" class="text-decoration-none text-light">Range</a></li>
+            <li><a href="#" class="text-decoration-none text-light">PreOwned Cars</a></li>
+            <li><a href="/pages/gallery.html" class="text-decoration-none text-light">Gallery</a></li>
+            <li><a href="/pages/contact Us.html" class="text-decoration-none text-light">Contact Us</a></li>
+            
+          </ul>
+        </div>
+
+        <!-- Contact & Social -->
+        <div class="col-md-4 mb-3">
+          <h5 class="fw-bold">Contact</h5>
+          <p><i class="fas fa-map-marker-alt me-2"></i> 123 Main Street, City</p>
+          <p><i class="fas fa-phone me-2"></i> +92 300 1234567</p>
+          <p><i class="fas fa-envelope me-2"></i> info@carvan.com</p>
+          <div>
+            <a href="https://www.facebook.com/"  class="text-light me-3"><i class="fab fa-facebook fa-lg"></i></a>
+            <a href="https://x.com/i/flow/login" class="text-light me-3"><i class="fab fa-twitter fa-lg"></i></a>
+            <a href="https://www.instagram.com/" class="text-light me-3"><i class="fab fa-instagram fa-lg"></i></a>
+            <a href="https://pk.linkedin.com/" class="text-light"><i class="fab fa-linkedin fa-lg"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="border-light">
+      <div class="text-center">
+        <p class="mb-0">&copy; 2025 CarVan. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+    <!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Open modal when button clicked
+  document.querySelectorAll(".open-modal").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const modalId = btn.dataset.modal;
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.add("active");
+    });
+  });
+
+  // Setup each modal
+  document.querySelectorAll(".modal").forEach(modal => {
+    const closeBtn = modal.querySelector(".close-btn");
+    const carouselInner = modal.querySelector(".carousel-inner");
+    const items = modal.querySelectorAll(".carousel-item");
+    const prevBtn = modal.querySelector(".carousel-prev");
+    const nextBtn = modal.querySelector(".carousel-next");
+    let index = 0;
+
+    function updateCarousel() {
+      carouselInner.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    prevBtn.addEventListener("click", () => {
+      index = (index - 1 + items.length) % items.length;
+      updateCarousel();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      index = (index + 1) % items.length;
+      updateCarousel();
+    });
+
+    closeBtn.addEventListener("click", () => modal.classList.remove("active"));
+    modal.addEventListener("click", e => {
+      if (e.target === modal) modal.classList.remove("active");
+    });
+  });
+});
+</script>
+
+</body>
+</html>
